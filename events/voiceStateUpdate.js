@@ -138,6 +138,7 @@ module.exports = async (client, oldState, newState) => {
 									.get(player.options.textChannelId)
 									.send({ embeds: [leftEmbed] });
 								setTimeout(() => Disconnected.delete(true), 5000);
+								await client.clearVoiceStatus(player.voiceChannelId || player.options.voiceChannelId);
 								player.queue.clear();
 								player.destroy();
 								player.set("autoQueue", false);
@@ -157,6 +158,7 @@ module.exports = async (client, oldState, newState) => {
 							.get(player.options.textChannelId)
 							.send({ embeds: [leftEmbed] });
 						setTimeout(() => Disconnected.delete(true), 5000);
+						await client.clearVoiceStatus(player.voiceChannelId || player.options.voiceChannelId);
 						player.destroy();	
 					}
 					
@@ -194,6 +196,7 @@ module.exports = async (client, oldState, newState) => {
 								.send({ embeds: [leftEmbed] });
 							setTimeout(() => Disconnected.delete(true), 5000);
 							pausedMessage.delete(true);
+							await client.clearVoiceStatus(player.voiceChannelId || player.options.voiceChannelId);
 							player.queue.clear();
 							player.destroy();
 							player.set("autoQueue", false);
@@ -214,6 +217,7 @@ module.exports = async (client, oldState, newState) => {
 							.get(player.options.textChannelId)
 							.send({ embeds: [leftEmbed] });
 						setTimeout(() => Disconnected.delete(true), 5000);
+						await client.clearVoiceStatus(player.voiceChannelId || player.options.voiceChannelId);
 						player.destroy();
 					}
 				}

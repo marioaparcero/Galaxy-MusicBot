@@ -41,11 +41,7 @@ const command = new SlashCommand()
 			});
 		}
 		
-		try {
-			await client.rest.put(`/channels/${player.options.voiceChannelId}/voice-status`, { body: { status: "" } });
-		} catch (err) {
-			// Ignorar si faltan permisos
-		}
+		await client.clearVoiceStatus(player.voiceChannelId || player.options.voiceChannelId, true);
 		
 		if (player.twentyFourSeven) {
 			player.queue.clear();

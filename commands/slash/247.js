@@ -66,6 +66,7 @@ const command = new SlashCommand()
 		);
 		
 		if (!player.playing && (player.queue.length + (player.queue.current ? 1 : 0)) === 0 && twentyFourSeven) {
+			await client.clearVoiceStatus(player.voiceChannelId || player.options.voiceChannelId);
 			player.destroy();
 		}
 		
